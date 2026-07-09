@@ -1,45 +1,45 @@
 import json
-import os
 
 import google.genai as genai
 
 from app.ai.providers.base import AIProvider
+from app.core.settings import settings
 
 
 class GeminiProvider(AIProvider):
+
     def __init__(self):
         self.client = genai.Client(
-            api_key=os.getenv("GEMINI_API_KEY")
+            api_key=settings.gemini_api_key
         )
 
-    async def explain_word(self, word: str, level: str):
-        prompt = f"""
-        You are an English teacher.
-
-        Explain the word "{word}" for a CEFR {level} learner.
-
-        Return ONLY valid JSON.
-
-        The JSON format must be:
-
-        {{
-        "definition": "...",
-        "simple_explanation": "...",
-        "examples": [
-            "...",
-            "...",
-            "..."
-        ],
-        "common_mistakes": [
-            "...",
-            "..."
-        ]
-        }}
-        """
+    def generate(self, prompt: str) -> dict:
 
         response = self.client.models.generate_content(
             model="gemini-2.5-flash",
             contents=prompt,
         )
 
-        return json.loads(response.text or "{}")
+        print("========== GEMINI RESPONSE ==========")
+        print(response.text)
+        print("=====================================")
+
+        text = (response.text or "").strip()
+
+        if text.startswith("```json"):
+            text = text.removeprefix("```json").strip()
+
+        if text.startswith("```"):
+            text = text.removeprefix("```").strip()
+
+        if text.endswith("```"):
+            text = text.removesuffix("```").strip()
+
+        return json.loads(text)
+
+        try:
+            return json.loads(response.text or "{}")
+        except json.JSONDecodeError:
+            raise ValueError(
+                f"Gemini returned invalid JSON:\n{response.text}"
+            )

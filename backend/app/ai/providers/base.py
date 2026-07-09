@@ -2,7 +2,8 @@ from abc import ABC, abstractmethod
 
 
 class AIProvider(ABC):
+
     @abstractmethod
-    async def explain_word(self, word: str, level: str) -> dict:
-        """Return an AI explanation for a word."""
+    def generate(self, prompt: str) -> dict:
+        """Send a prompt to the AI model and return structured data."""
         pass

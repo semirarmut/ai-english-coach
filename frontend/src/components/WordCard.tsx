@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { explainWord } from "../api/ai";
-import { ExplainWordResponse } from "../api/ai";
+import { ExplainWordResponse } from "../types/ai";
 import { Word } from "../types/word";
 import AIExplanation from "./AIExplanation";
 

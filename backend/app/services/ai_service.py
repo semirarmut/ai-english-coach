@@ -1,53 +1,17 @@
-import json
-
-from google import genai
-
-from app.core.settings import settings
+from app.ai.prompts import explain_word_prompt
+from app.ai.providers.gemini import GeminiProvider
 from app.schemas.ai import ExplainWordResponse
-
-client = genai.Client(api_key=settings.gemini_api_key)
 
 
 class AIService:
 
+    provider = GeminiProvider()
+
     @staticmethod
-    async def explain_word(
-        word: str,
-        level: str,
-    ) -> ExplainWordResponse:
+    async def explain_word(word: str, level: str):
 
-        prompt = f"""
-        You are an experienced English teacher.
+        prompt = explain_word_prompt(word, level)
 
-        Explain the English word "{word}" for a CEFR {level} learner.
-
-        Return ONLY valid JSON.
-
-        JSON schema:
-
-        {{
-        "definition": "...",
-        "simple_explanation": "...",
-        "examples": [
-            "...",
-            "...",
-            "..."
-        ],
-        "common_mistakes": [
-            "...",
-            "..."
-        ]
-        }}
-
-        Do not include markdown.
-        Do not include explanations outside the JSON.
-        """
-
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt,
-        )
-
-        data = json.loads(response.text or "{}")
+        data = AIService.provider.generate(prompt)
 
         return ExplainWordResponse(**data)

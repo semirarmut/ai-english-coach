@@ -1,14 +1,4 @@
-export interface ExplainWordRequest {
-    word: string;
-    level: string;
-}
-
-export interface ExplainWordResponse {
-    definition: string;
-    simple_explanation: string;
-    examples: string[];
-    common_mistakes: string[];
-}
+import { ExplainWordRequest, ExplainWordResponse } from "../types/ai";
 
 export async function explainWord(
     body: ExplainWordRequest
