@@ -37,9 +37,3 @@ class GeminiProvider(AIProvider):
 
         return json.loads(text)
 
-        try:
-            return json.loads(response.text or "{}")
-        except json.JSONDecodeError:
-            raise ValueError(
-                f"Gemini returned invalid JSON:\n{response.text}"
-            )

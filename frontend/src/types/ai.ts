@@ -15,3 +15,22 @@ export interface ExplainWordResponse {
     mini_quiz: string;
     challenge: string;
 }
+
+export interface FeedbackScores {
+    grammar: number;
+    vocabulary: number;
+    naturalness: number;
+}
+
+export interface CheckSentenceRequest {
+    word: string;
+    sentence: string;
+    level: string;
+}
+
+export interface CheckSentenceResponse {
+    scores: FeedbackScores;
+    corrected_sentence: string;
+    explanation: string;
+    encouragement: string;
+}

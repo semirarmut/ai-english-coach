@@ -11,8 +11,8 @@ import {
     Repeat,
 } from "lucide-react";
 
-import { ExplainWordResponse } from "../types/ai";
-import SectionCard from "./SectionCard";
+import { ExplainWordResponse } from "../../types/ai";
+import SectionCard from "../common/SectionCard";
 
 interface Props {
     explanation: ExplainWordResponse | null;
@@ -27,10 +27,9 @@ export default function AIExplanation({
 }: Props) {
     if (loading) {
         return (
-            <div className="mt-8 rounded-xl border bg-blue-50 p-6 text-center">
-                <p className="font-medium text-blue-700">
-                    🤖 Gemini is preparing your lesson...
-                </p>
+            <div className="flex items-center justify-center gap-3 rounded-xl bg-white p-8 shadow">
+                <div className="h-5 w-5 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
+                <p>Generating your AI lesson...</p>
             </div>
         );
     }
@@ -154,23 +153,6 @@ export default function AIExplanation({
                 icon={<CircleHelp size={20} />}
             >
                 <p>{explanation.mini_quiz}</p>
-            </SectionCard>
-
-            <SectionCard
-                title="Your Challenge"
-                icon={<Pencil size={20} />}
-            >
-                <p className="mb-4">{explanation.challenge}</p>
-
-                <textarea
-                    rows={4}
-                    placeholder="Write your sentence here..."
-                    className="w-full rounded-lg border p-3"
-                />
-
-                <button className="mt-4 rounded-lg bg-blue-600 px-5 py-2 text-white transition hover:bg-blue-700">
-                    Check with AI
-                </button>
             </SectionCard>
 
         </div>

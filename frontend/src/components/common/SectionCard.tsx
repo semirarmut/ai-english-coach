@@ -12,13 +12,15 @@ export default function SectionCard({
     children,
 }: SectionCardProps) {
     return (
-        <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-slate-200 bg-white/90  p-5 shadow-lg transition-all duration-300 hover:shadow-xl">
             <div className="mb-3 flex items-center gap-2">
                 {icon}
-                <h3 className="text-lg font-semibold">{title}</h3>
+                <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
             </div>
 
-            {children}
+            <div className="text-slate-700 leading-relaxed">
+                {children}
+            </div>
         </section>
     );
 }
