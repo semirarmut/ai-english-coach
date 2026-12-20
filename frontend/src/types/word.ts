@@ -1,8 +1,9 @@
 export interface Word {
-    id: number;
+    id: string;
     word: string;
     phonetic: string;
     meaning: string;
     example: string;
+    category: string;
     difficulty: string;
 }

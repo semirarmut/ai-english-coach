@@ -1,0 +1,74 @@
+[
+    {
+        "word": "afford",
+        "phonetic": "/əˈfɔːd/",
+        "meaning": "To have enough money to buy or pay for something.",
+        "example": "I would love to travel abroad, but I can't afford it this year.",
+        "category": "Verb",
+        "difficulty": "B1"
+    },
+    {
+        "word": "convenient",
+        "phonetic": "/kənˈviː.ni.ənt/",
+        "meaning": "Useful, easy, or suitable for a particular situation.",
+        "example": "Living near the subway station is very convenient for my daily commute.",
+        "category": "Adjective",
+        "difficulty": "B1"
+    },
+    {
+        "word": "opportunity",
+        "phonetic": "/ˌɒp.əˈtjuː.nə.ti/",
+        "meaning": "A chance to do something that you want to do.",
+        "example": "Studying in London was a great opportunity to practice my English.",
+        "category": "Noun",
+        "difficulty": "B1"
+    },
+    {
+        "word": "hesitate",
+        "phonetic": "/ˈhez.ɪ.teɪt/",
+        "meaning": "To pause before saying or doing something because of uncertainty.",
+        "example": "Please do not hesitate to contact me if you need any assistance.",
+        "category": "Verb",
+        "difficulty": "B1"
+    },
+    {
+        "word": "reliable",
+        "phonetic": "/rɪˈlaɪ.ə.bəl/",
+        "meaning": "Able to be trusted or depended on.",
+        "example": "My old car is still very reliable and never breaks down.",
+        "category": "Adjective",
+        "difficulty": "B1"
+    },
+    {
+        "word": "achieve",
+        "phonetic": "/əˈtʃiːv/",
+        "meaning": "To successfully reach a goal or standard through hard work.",
+        "example": "She worked hard all year to achieve high grades in her exams.",
+        "category": "Verb",
+        "difficulty": "B1"
+    },
+    {
+        "word": "recommend",
+        "phonetic": "/ˌrekəˈmend/",
+        "meaning": "To suggest something because you believe it is good or useful.",
+        "example": "Can you recommend a good Italian restaurant in the city center?",
+        "category": "Verb",
+        "difficulty": "B1"
+    },
+    {
+        "word": "accurate",
+        "phonetic": "/ˈækjərət/",
+        "meaning": "Correct, exact, and without any mistakes.",
+        "example": "The weather forecast was accurate, so remember to bring your umbrella.",
+        "category": "Adjective",
+        "difficulty": "B1"
+    },
+    {
+        "word": "environment",
+        "phonetic": "/ɪnˈvaɪrənmənt/",
+        "meaning": "The air, water, and land in or on which people, animals, and plants live.",
+        "example": "We should all do more to protect the environment from pollution.",
+        "category": "noun",
+        "difficulty": "B1"
+    }
+]

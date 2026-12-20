@@ -12,7 +12,7 @@ class AIService:
 
         prompt = explain_word_prompt(word, level)
 
-        data = AIService.provider.generate(prompt)
+        data = await AIService.provider.generate(prompt)
 
         return ExplainWordResponse(**data)
     
@@ -20,6 +20,6 @@ class AIService:
     async def check_sentence(word: str, sentence: str, level: str):
         prompt = check_sentence_prompt(word, sentence, level)
 
-        data = AIService.provider.generate(prompt)
+        data = await AIService.provider.generate(prompt)
 
         return CheckSentenceResponse(**data)

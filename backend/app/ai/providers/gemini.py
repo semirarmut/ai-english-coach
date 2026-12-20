@@ -1,4 +1,5 @@
 import json
+from typing import Any
 
 import google.genai as genai
 
@@ -13,16 +14,15 @@ class GeminiProvider(AIProvider):
             api_key=settings.gemini_api_key
         )
 
-    def generate(self, prompt: str) -> dict:
+    async def generate(self, prompt: str) -> Any:
 
-        response = self.client.models.generate_content(
-            model="gemini-2.5-flash",
+        response = await self.client.aio.models.generate_content(
+            model="gemini-3.8-flash",
             contents=prompt,
+            config={
+                "response_mime_type": "application/json",
+            },
         )
-
-        print("========== GEMINI RESPONSE ==========")
-        print(response.text)
-        print("=====================================")
 
         text = (response.text or "").strip()
 
@@ -36,4 +36,3 @@ class GeminiProvider(AIProvider):
             text = text.removesuffix("```").strip()
 
         return json.loads(text)
-

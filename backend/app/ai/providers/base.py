@@ -4,6 +4,6 @@ from abc import ABC, abstractmethod
 class AIProvider(ABC):
 
     @abstractmethod
-    def generate(self, prompt: str) -> dict:
+    async def generate(self, prompt: str) -> dict:
         """Send a prompt to the AI model and return structured data."""
         pass
