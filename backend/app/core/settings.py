@@ -1,13 +1,19 @@
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+BASE_DIR = Path(__file__).resolve().parents[2]
+
+
 class Settings(BaseSettings):
-    gemini_api_key: str = ""
+    gemini_api_key: str
+    database_url: str
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=BASE_DIR / ".env",
         extra="ignore",
     )
 
 
-settings = Settings()
+settings = Settings()  # pyright: ignore[reportCallIssue]

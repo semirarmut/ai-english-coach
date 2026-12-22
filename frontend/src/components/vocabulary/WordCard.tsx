@@ -1,11 +1,40 @@
+"use client";
+
+import { useState } from "react";
 import { Word } from "../../types/word";
+import { WordProgressStatus } from "../../types/progress";
+import { updateWordProgress } from "../../api/progress";
 import Card from "../common/Card";
+import { useRouter } from "next/navigation";
 
 interface Props {
     word: Word;
 }
 
 export default function WordCard({ word }: Props) {
+    const [status, setStatus] = useState<WordProgressStatus | null>(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const router = useRouter();
+
+    async function handleProgressUpdate(
+        newStatus: WordProgressStatus
+    ) {
+        try {
+            setLoading(true);
+            setError(null);
+
+            await updateWordProgress(word.id, newStatus);
+
+            setStatus(newStatus);
+            router.refresh();
+        } catch {
+            setError("Could not save your progress. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    }
+
     return (
         <Card className="p-8">
             <p className="text-sm text-gray-500">📖 Today's Word</p>
@@ -39,15 +68,42 @@ export default function WordCard({ word }: Props) {
             </div>
 
             <div className="mt-10 grid grid-cols-2 gap-3">
-                <button className="rounded-lg bg-green-600 px-4 py-2 text-white hover:bg-green-700">
+                <button
+                    onClick={() => handleProgressUpdate("learned")}
+                    disabled={loading}
+                    className={`rounded-lg px-4 py-2 text-white disabled:opacity-50 ${
+                        status === "learned"
+                            ? "bg-green-800"
+                            : "bg-green-600 hover:bg-green-700"
+                    }`}
+                >
                     ✓ I Know It
                 </button>
 
-                <button className="rounded-lg bg-gray-700 px-4 py-2 text-white hover:bg-gray-800">
+                <button
+                    onClick={() => handleProgressUpdate("review")}
+                    disabled={loading}
+                    className={`rounded-lg px-4 py-2 text-white disabled:opacity-50 ${
+                        status === "review"
+                            ? "bg-gray-900"
+                            : "bg-gray-700 hover:bg-gray-800"
+                    }`}
+                >
                     Review Later
                 </button>
-
             </div>
+
+            {status && (
+                <p className="mt-4 text-center text-sm text-green-700">
+                    Progress saved: {status === "learned" ? "Learned" : "Review"}
+                </p>
+            )}
+
+            {error && (
+                <p className="mt-4 text-center text-sm text-red-600">
+                    {error}
+                </p>
+            )}
         </Card>
     );
 }

@@ -1,16 +1,19 @@
 from datetime import date
 
-from app.vocabulary.repository import WordRepository
-from app.schemas.word import WordResponse
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.database.models import Word
 
 
 class WordService:
 
-    def __init__(self):
-        self.repository = WordRepository()
+    async def get_today_word(self, db: AsyncSession) -> Word:
+        result = await db.execute(
+            select(Word).order_by(Word.word)
+        )
 
-    def get_today_word(self) -> WordResponse:
-        words = self.repository.get_all()
+        words = list(result.scalars().all())
 
         if not words:
             raise ValueError("No words available.")

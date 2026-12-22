@@ -1,3 +1,4 @@
+
 import json
 from pathlib import Path
 
@@ -29,6 +30,25 @@ class WordGenerator:
             for item in data
         ]
 
+    def save_words(self, words: list[WordResponse]) -> None:
+
+        DATA_FILE.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        temp_file = DATA_FILE.with_suffix(".tmp")
+
+        with temp_file.open("w", encoding="utf-8") as file:
+            json.dump(
+                [word.model_dump() for word in words],
+                file,
+                indent=4,
+                ensure_ascii=False,
+            )
+
+        temp_file.replace(DATA_FILE)
+
     async def generate_words(
         self,
         total: int = 100,
@@ -39,31 +59,32 @@ class WordGenerator:
         words = []
         existing_words = set()
 
-        for _ in range(total // batch_size):
+        while len(words) < total:
+
+            remaining = total - len(words)
+            requested_count = min(batch_size, remaining)
 
             batch = await self.generate_batch(
-                count=batch_size,
+                count=requested_count,
                 level=level,
             )
 
+            if not batch:
+                break
+
             for item in batch:
+
                 normalized = item.word.strip().lower()
 
-                if normalized not in existing_words and len(words) < total:
-                    existing_words.add(normalized)
-                    words.append(item)
+                if normalized in existing_words:
+                    continue
 
-        DATA_FILE.parent.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
+                existing_words.add(normalized)
+                words.append(item)
 
-        with DATA_FILE.open("w", encoding="utf-8") as file:
-            json.dump(
-                [word.model_dump() for word in words],
-                file,
-                indent=4,
-                ensure_ascii=False,
-            )
+                if len(words) >= total:
+                    break
+
+            self.save_words(words)
 
         return words

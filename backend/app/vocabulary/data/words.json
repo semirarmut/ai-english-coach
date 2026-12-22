@@ -1,74 +1,74 @@
 [
     {
-        "word": "afford",
-        "phonetic": "/əˈfɔːd/",
-        "meaning": "To have enough money to buy or pay for something.",
-        "example": "I would love to travel abroad, but I can't afford it this year.",
-        "category": "Verb",
+        "word": "achieve",
+        "phonetic": "/əˈtʃiːv/",
+        "meaning": "to successfully reach a goal or result through effort",
+        "example": "She worked hard to achieve her dream of becoming a teacher.",
+        "category": "verb",
         "difficulty": "B1"
     },
     {
         "word": "convenient",
         "phonetic": "/kənˈviː.ni.ənt/",
-        "meaning": "Useful, easy, or suitable for a particular situation.",
+        "meaning": "suitable, easy to use, or saving you time and effort",
         "example": "Living near the subway station is very convenient for my daily commute.",
-        "category": "Adjective",
+        "category": "adjective",
         "difficulty": "B1"
     },
     {
         "word": "opportunity",
         "phonetic": "/ˌɒp.əˈtjuː.nə.ti/",
-        "meaning": "A chance to do something that you want to do.",
-        "example": "Studying in London was a great opportunity to practice my English.",
-        "category": "Noun",
-        "difficulty": "B1"
-    },
-    {
-        "word": "hesitate",
-        "phonetic": "/ˈhez.ɪ.teɪt/",
-        "meaning": "To pause before saying or doing something because of uncertainty.",
-        "example": "Please do not hesitate to contact me if you need any assistance.",
-        "category": "Verb",
-        "difficulty": "B1"
-    },
-    {
-        "word": "reliable",
-        "phonetic": "/rɪˈlaɪ.ə.bəl/",
-        "meaning": "Able to be trusted or depended on.",
-        "example": "My old car is still very reliable and never breaks down.",
-        "category": "Adjective",
-        "difficulty": "B1"
-    },
-    {
-        "word": "achieve",
-        "phonetic": "/əˈtʃiːv/",
-        "meaning": "To successfully reach a goal or standard through hard work.",
-        "example": "She worked hard all year to achieve high grades in her exams.",
-        "category": "Verb",
+        "meaning": "a chance to do something you want to do",
+        "example": "Studying abroad gives you the opportunity to learn a new language.",
+        "category": "noun",
         "difficulty": "B1"
     },
     {
         "word": "recommend",
-        "phonetic": "/ˌrekəˈmend/",
-        "meaning": "To suggest something because you believe it is good or useful.",
-        "example": "Can you recommend a good Italian restaurant in the city center?",
-        "category": "Verb",
+        "phonetic": "/ˌrek.əˈmend/",
+        "meaning": "to suggest that someone or something would be good or useful",
+        "example": "Can you recommend a good Italian restaurant in this area?",
+        "category": "verb",
         "difficulty": "B1"
     },
     {
         "word": "accurate",
-        "phonetic": "/ˈækjərət/",
-        "meaning": "Correct, exact, and without any mistakes.",
-        "example": "The weather forecast was accurate, so remember to bring your umbrella.",
-        "category": "Adjective",
+        "phonetic": "/ˈæk.jə.rət/",
+        "meaning": "correct, exact, and free from errors",
+        "example": "The weather forecast was surprisingly accurate today.",
+        "category": "adjective",
         "difficulty": "B1"
     },
     {
         "word": "environment",
-        "phonetic": "/ɪnˈvaɪrənmənt/",
-        "meaning": "The air, water, and land in or on which people, animals, and plants live.",
-        "example": "We should all do more to protect the environment from pollution.",
-        "category": "noun",
+        "phonetic": "/ɪnˈvaɪ.rən.mənt/",
+        "meaning": "The natural world, including the air, water, and land.",
+        "example": "Using public transport instead of driving can help protect the environment.",
+        "category": "Noun",
+        "difficulty": "B1"
+    },
+    {
+        "word": "Reliable",
+        "phonetic": "/rɪˈlaɪəbl/",
+        "meaning": "Able to be trusted or believed; dependable.",
+        "example": "Public transport in this city is very reliable and usually on time.",
+        "category": "Adjective",
+        "difficulty": "B1"
+    },
+    {
+        "word": "Avoid",
+        "phonetic": "/əˈvɔɪd/",
+        "meaning": "To stay away from someone or prevent something bad from happening.",
+        "example": "You should leave early in the morning to avoid the heavy traffic.",
+        "category": "Verb",
+        "difficulty": "B1"
+    },
+    {
+        "word": "Complain",
+        "phonetic": "/kəmˈpleɪn/",
+        "meaning": "To say that something is wrong or that you are not satisfied.",
+        "example": "The hotel guests began to complain about the noisy air conditioner.",
+        "category": "Verb",
         "difficulty": "B1"
     }
 ]
