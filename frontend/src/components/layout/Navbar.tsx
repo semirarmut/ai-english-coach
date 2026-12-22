@@ -1,21 +1,38 @@
+
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 export default function Navbar() {
+    const pathname = usePathname();
+
+    const links = [
+        { href: "/", label: "Vocabulary" },
+        { href: "/grammar", label: "Grammar" },
+        { href: "/practice", label: "Practice" },
+        { href: "/progress", label: "Progress" },
+    ];
+
     return (
         <nav className="mt-8 flex justify-center gap-8 border-b border-slate-200 pb-4">
-            <button className="font-semibold text-blue-600">
-                Vocabulary
-            </button>
+            {links.map((link) => {
+                const isActive = pathname === link.href;
 
-            <button className="text-slate-500">
-                Grammar
-            </button>
-
-            <button className="text-slate-500">
-                Practice
-            </button>
-
-            <button className="text-slate-500">
-                Progress
-            </button>
+                return (
+                    <Link
+                        key={link.href}
+                        href={link.href}
+                        className={
+                            isActive
+                                ? "font-semibold text-blue-600"
+                                : "text-slate-500 hover:text-slate-900"
+                        }
+                    >
+                        {link.label}
+                    </Link>
+                );
+            })}
         </nav>
     );
 }
