@@ -1,3 +1,4 @@
+from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -12,10 +13,22 @@ word_service = WordService()
 
 @router.get("/today", response_model=WordResponse)
 async def get_today_word(
-    db: AsyncSession = Depends(get_db),
+    db: Annotated[AsyncSession, Depends(get_db)],
 ):
     try:
         return await word_service.get_today_word(db)
+    except ValueError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error),
+        ) from error
+
+@router.get("/next", response_model=WordResponse | None)
+async def get_next_word(
+    db: Annotated[AsyncSession, Depends(get_db)],
+):
+    try:
+        return await word_service.get_next_word(db)
     except ValueError as error:
         raise HTTPException(
             status_code=404,
