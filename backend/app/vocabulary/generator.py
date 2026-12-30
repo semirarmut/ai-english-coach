@@ -1,41 +1,43 @@
-
 import json
 from pathlib import Path
+from typing import cast
 
 from app.ai.prompts import generate_words_prompt
+from app.ai.providers.base import AIProvider
 from app.ai.providers.gemini import GeminiProvider
-from app.schemas.word import WordResponse
+from app.schemas.word import GeneratedWord
 
 
 DATA_FILE = Path(__file__).parent / "data" / "words.json"
 
 
 class WordGenerator:
-
-    def __init__(self):
-        self.provider = GeminiProvider()
+    def __init__(self) -> None:
+        self.provider: AIProvider = GeminiProvider()
 
     async def generate_batch(
         self,
         count: int = 25,
         level: str = "B1",
-    ) -> list[WordResponse]:
-
+    ) -> list[GeneratedWord]:
         prompt = generate_words_prompt(count, level)
 
         data = await self.provider.generate(prompt)
 
+        raw_words = data.get("words")
+
+        if not isinstance(raw_words, list):
+            raise ValueError("AI response must contain a words list.")
+
+        words_data = cast(list[object], raw_words)
+
         return [
-            WordResponse(**item)
-            for item in data
+            GeneratedWord.model_validate(item)
+            for item in words_data
         ]
 
-    def save_words(self, words: list[WordResponse]) -> None:
-
-        DATA_FILE.parent.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
+    def save_words(self, words: list[GeneratedWord]) -> None:
+        DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
 
         temp_file = DATA_FILE.with_suffix(".tmp")
 
@@ -47,20 +49,18 @@ class WordGenerator:
                 ensure_ascii=False,
             )
 
-        temp_file.replace(DATA_FILE)
+        _ = temp_file.replace(DATA_FILE)
 
     async def generate_words(
         self,
         total: int = 100,
         batch_size: int = 25,
         level: str = "B1",
-    ) -> list[WordResponse]:
-
-        words = []
-        existing_words = set()
+    ) -> list[GeneratedWord]:
+        words: list[GeneratedWord] = []
+        existing_words: set[str] = set()
 
         while len(words) < total:
-
             remaining = total - len(words)
             requested_count = min(batch_size, remaining)
 
@@ -73,7 +73,6 @@ class WordGenerator:
                 break
 
             for item in batch:
-
                 normalized = item.word.strip().lower()
 
                 if normalized in existing_words:

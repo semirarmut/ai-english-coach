@@ -93,29 +93,30 @@ def check_sentence_prompt(
 def generate_words_prompt(
     count: int = 100,
     level: str = "B1",
-):
+) -> str:
     return f"""
     You are an experienced English teacher.
 
     Generate {count} useful English vocabulary words for CEFR {level} learners.
 
-    Return ONLY valid JSON.
+    Return ONLY a valid JSON object with this structure:
 
-    Each word must contain:
-
-    [
     {{
-        "word": "...",
-        "phonetic": "...",
-        "meaning": "...",
-        "example": "...",
-        "category": "...",
-        "difficulty": "{level}"
+        "words": [
+            {{
+                "word": "achieve",
+                "phonetic": "/əˈtʃiːv/",
+                "meaning": "To successfully reach a goal.",
+                "example": "She worked hard to achieve her goals.",
+                "category": "verb",
+                "difficulty": "{level}"
+            }}
+        ]
     }}
-    ]
 
     Rules:
 
+    - Generate exactly {count} words.
     - Do not repeat words.
     - Choose commonly used vocabulary.
     - Keep meanings concise.

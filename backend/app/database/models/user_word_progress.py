@@ -16,9 +16,9 @@ from app.database.base import Base
 
 
 class UserWordProgress(Base):
-    __tablename__ = "user_word_progress"
+    __tablename__: str = "user_word_progress"
 
-    __table_args__ = (
+    __table_args__: tuple[UniqueConstraint, CheckConstraint] = (
         UniqueConstraint(
             "user_id",
             "word_id",

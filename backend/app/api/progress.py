@@ -1,3 +1,5 @@
+
+from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -16,16 +18,20 @@ from app.services.progress_service import (
     update_word_progress,
 )
 
+from app.database.models import UserWordProgress, Word
+
 
 router = APIRouter()
+
+DatabaseSession = Annotated[AsyncSession, Depends(get_db)]
 
 
 @router.post("/{word_id}", response_model=ProgressResponse)
 async def save_word_progress(
     word_id: UUID,
     payload: ProgressCreate,
-    db: AsyncSession = Depends(get_db),
-):
+    db: DatabaseSession,
+) -> UserWordProgress:
     try:
         return await update_word_progress(
             db=db,
@@ -41,8 +47,8 @@ async def save_word_progress(
 
 @router.get("/learned", response_model=list[WordResponse])
 async def get_learned_words(
-    db: AsyncSession = Depends(get_db),
-):
+    db: DatabaseSession,
+) -> list[Word]:
     try:
         return await get_words_by_status(db=db, status="learned")
     except ValueError as error:
@@ -54,8 +60,8 @@ async def get_learned_words(
 
 @router.get("/review", response_model=list[WordResponse])
 async def get_review_words(
-    db: AsyncSession = Depends(get_db),
-):
+    db: DatabaseSession,
+) -> list[Word]:
     try:
         return await get_words_by_status(db=db, status="review")
     except ValueError as error:
@@ -67,8 +73,8 @@ async def get_review_words(
 
 @router.get("/summary", response_model=ProgressSummaryResponse)
 async def get_summary(
-    db: AsyncSession = Depends(get_db),
-):
+    db: DatabaseSession,
+) -> dict[str, int]:
     try:
         return await get_progress_summary(db=db)
     except ValueError as error:

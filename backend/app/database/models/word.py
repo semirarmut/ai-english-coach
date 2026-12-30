@@ -8,7 +8,7 @@ from app.database.base import Base
 
 
 class Word(Base):
-    __tablename__ = "words"
+    __tablename__: str = "words"
 
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),

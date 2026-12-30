@@ -1,4 +1,6 @@
+
 from pathlib import Path
+from typing import ClassVar
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -10,7 +12,7 @@ class Settings(BaseSettings):
     gemini_api_key: str
     database_url: str
 
-    model_config = SettingsConfigDict(
+    model_config: ClassVar[SettingsConfigDict] = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
         extra="ignore",
     )

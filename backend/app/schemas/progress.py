@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Literal
 import uuid
+from typing import ClassVar
 
 from pydantic import BaseModel, ConfigDict
 
@@ -14,7 +15,7 @@ class ProgressResponse(BaseModel):
     status: Literal["learned", "review"]
     updated_at: datetime
 
-    model_config = ConfigDict(from_attributes=True)
+    model_config: ClassVar[ConfigDict] = ConfigDict(from_attributes=True)
 
 
 class ProgressSummaryResponse(BaseModel):
