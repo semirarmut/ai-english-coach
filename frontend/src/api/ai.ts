@@ -1,9 +1,10 @@
 import { ExplainWordRequest, ExplainWordResponse, CheckSentenceRequest, CheckSentenceResponse } from "../types/ai";
+import { API_URL } from "./config";
 
 export async function explainWord(
     body: ExplainWordRequest
 ): Promise<ExplainWordResponse> {
-    const response = await fetch("http://localhost:8000/api/v1/ai/explain", {
+    const response = await fetch(`${API_URL}/api/v1/ai/explain`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -23,7 +24,7 @@ export async function checkSentence(
 ): Promise<CheckSentenceResponse> {
 
     const response = await fetch(
-        "http://localhost:8000/api/v1/ai/check-sentence",
+        `${API_URL}/api/v1/ai/check-sentence`,
         {
             method: "POST",
             headers: {

@@ -1,6 +1,5 @@
 import { Word } from "../types/word";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL!;
+import { API_URL } from "./config";
 
 export async function getTodayWord(): Promise<Word> {
   const response = await fetch(`${API_URL}/api/v1/words/today`, {
