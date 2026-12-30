@@ -7,7 +7,6 @@ import {
     CircleHelp,
     Lightbulb,
     Mic,
-    Pencil,
     Repeat,
 } from "lucide-react";
 

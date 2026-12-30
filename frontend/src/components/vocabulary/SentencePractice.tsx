@@ -21,7 +21,7 @@ export default function SentencePractice({
             </h2>
 
             <p className="mt-2 text-slate-600">
-                Write your own sentence using today's word.
+                Write your own sentence using today&apos;s word.
             </p>
 
             <textarea

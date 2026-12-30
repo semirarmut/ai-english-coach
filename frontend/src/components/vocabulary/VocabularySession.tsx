@@ -31,7 +31,30 @@ export default function VocabularySession() {
     }
 
     useEffect(() => {
-        void loadNextWord();
+        let isActive = true;
+
+        async function loadInitialWord() {
+            try {
+                const nextWord = await getNextWord();
+                if (isActive) {
+                    setWord(nextWord);
+                }
+            } catch {
+                if (isActive) {
+                    setError("Could not load the next word. Please try again.");
+                }
+            } finally {
+                if (isActive) {
+                    setLoading(false);
+                }
+            }
+        }
+
+        void loadInitialWord();
+
+        return () => {
+            isActive = false;
+        };
     }, []);
 
     async function handleProgressUpdate(status: WordProgressStatus) {
@@ -71,10 +94,10 @@ export default function VocabularySession() {
         return (
             <div className="mt-10 text-center">
                 <h2 className="text-2xl font-bold">
-                    You've completed all words!
+                    You&apos;ve completed all words!
                 </h2>
                 <p className="mt-2 text-slate-600">
-                    Great job! You've gone through all available words.
+                    Great job! You&apos;ve gone through all available words.
                 </p>
             </div>
         );

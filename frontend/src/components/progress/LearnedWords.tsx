@@ -20,7 +20,7 @@ export default function LearnedWords({ words }: Props) {
 
             {words.length === 0 ? (
                 <p className="text-sm text-gray-500">
-                    You haven't learned any words yet.
+                    You haven&apos;t learned any words yet.
                 </p>
             ) : (
                 <div className="space-y-3">
